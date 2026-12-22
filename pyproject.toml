@@ -1,0 +1,33 @@
+[project]
+name = "beanff-brewing-backend"
+version = "0.1.0"
+description = "BeanFF coffee brewing knowledge and recommendation API"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic-settings>=2.4",
+  "meilisearch>=0.31",
+  "litellm>=1.70",
+  "httpx>=0.28",
+  "openpyxl>=3.1",
+  "python-multipart>=0.0.32",
+  "pypdf>=6.21.1",
+  "python-docx>=1.2.0",
+  "youtube-transcript-api>=1.2.4",
+  "yt-dlp>=2026.8.19",
+  "langgraph>=1,<2",
+  "langgraph-checkpoint-sqlite>=3,<4",
+]
+
+[project.scripts]
+beanff-api = "app.cli:serve"
+beanff-ingest = "app.ingest.cli:main"
+beanff-knowledge-worker = "app.knowledge.worker:main"
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]

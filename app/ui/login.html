@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f1e7">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin sign in | BeanFF</title>
+    <link rel="stylesheet" href="/ui-assets/admin.css">
+    <script src="/ui-assets/login.js?v=password-only" defer></script>
+  </head>
+  <body class="admin-page login-page">
+    <header class="admin-header"><a class="admin-brand" href="/admin" aria-label="BeanFF administration"><span class="admin-bean" aria-hidden="true"></span><span>BEANFF <small>BREW BENCH</small></span></a><span class="header-caption">ADMINISTRATION</span></header>
+    <main class="login-main">
+      <div class="login-intro"><p class="admin-eyebrow">BEANFF BUDDY / PRIVATE WORKSPACE</p><h1>Behind <br>the <em>brew.</em></h1><p>A little care behind the counter.<br>Manage the knowledge and settings that help Buddy make every answer useful.</p><div class="login-note"><span class="note-rule" aria-hidden="true"></span><span>Good coffee starts with attention.</span></div></div>
+      <section class="login-card" aria-labelledby="login-title">
+        <p class="section-kicker">ADMIN ACCESS</p><h2 id="login-title">Welcome back.</h2><p class="login-description">Sign in with your admin password.</p>
+        <div id="login-status" class="notice" role="status" aria-live="polite">Checking server setup…</div>
+        <form id="login-form" hidden>
+          <fieldset id="login-fields" class="settings-fields" disabled>
+            <div class="field-block"><label for="password">Admin password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+            <button id="login-submit" class="primary-button" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+          </fieldset>
+        </form>
+        <div id="setup-panel" class="setup-panel" hidden><h3>Set up admin access</h3><p>Run this command on the server and follow its instructions to create the password.</p><pre><code>docker compose run --rm --no-deps api uv run --no-sync python -m app.admin_setup</code></pre><p>Keep the generated credentials private.</p></div>
+        <button id="retry-session" class="text-button" type="button" hidden>Check again</button>
+        <p class="login-footnote">Access is reserved for the BeanFF administrator.</p>
+      </section>
+    </main>
+    <footer class="admin-footer login-footer"><span>BEANFF BUDDY</span><span>A better cup, by your own palate.</span></footer>
+    <noscript>Enable JavaScript to sign in to BeanFF administration.</noscript>
+  </body>
+</html>

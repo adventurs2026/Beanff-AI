@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Knowledge | BeanFF</title>
+  <link rel="stylesheet" href="/ui-assets/admin.css">
+  <link rel="stylesheet" href="/ui-assets/knowledge.css">
+  <script src="/ui-assets/knowledge.js" defer></script>
+</head>
+<body class="admin-page knowledge-page">
+  <a class="skip-link" href="#main-content">Skip to knowledge</a>
+  <header class="admin-header">
+    <a class="admin-brand" href="/admin" aria-label="BeanFF administration"><span class="admin-bean" aria-hidden="true"></span><span>BEANFF <small>BREW BENCH</small></span></a>
+    <nav class="admin-nav" aria-label="Administration">
+      <a href="/admin">Settings</a><a href="/admin/knowledge" aria-current="page">Knowledge</a><a href="/admin/chat">Try the chat ↗</a>
+      <button id="logout" class="quiet-button" type="button" disabled>Sign out</button>
+    </nav>
+  </header>
+  <main id="main-content" class="admin-main">
+    <div class="page-intro"><p class="admin-eyebrow">BEANFF BUDDY / KNOWLEDGE LIBRARY</p><h1>Keep the useful <em>notes.</em></h1><p>Add a source, review its notes, and decide what belongs in Buddy’s next answer.</p></div>
+    <div id="page-message" class="notice" role="status" aria-live="polite">Checking your admin session…</div>
+    <button id="retry-load" class="text-button" type="button" hidden>Try loading again</button>
+    <section class="intake-panel" aria-labelledby="intake-title">
+      <div class="section-heading"><p class="section-kicker">ADD TO THE LIBRARY</p><h2 id="intake-title">Bring your source material</h2></div>
+      <div class="intake-grid">
+        <form id="upload-form"><fieldset data-auth disabled><legend>Upload a document</legend><label for="source-file" class="sr-only">Document file</label><input id="source-file" type="file" required aria-describedby="upload-help"><p id="upload-help" class="field-help">Text, Markdown, structured data, code, and supported documents. Original files are retained.</p><button class="primary-button" type="submit">Upload source <span aria-hidden="true">↑</span></button></fieldset></form>
+        <form id="youtube-form"><fieldset data-auth disabled><legend>Add a YouTube video</legend><label for="youtube-url" class="sr-only">YouTube URL</label><input id="youtube-url" type="url" placeholder="https://www.youtube.com/watch?v=…" required><label for="youtube-title" class="sr-only">Video title (optional)</label><input id="youtube-title" type="text" placeholder="Title (optional)" maxlength="200"><button class="primary-button" type="submit">Add video <span aria-hidden="true">↗</span></button></fieldset></form>
+      </div>
+    </section>
+    <section class="all-notes-panel" aria-labelledby="all-notes-title">
+      <div class="all-notes-heading"><div><p class="section-kicker">ALL REVIEWABLE NOTES</p><h2 id="all-notes-title">Review notes across all sources</h2><p class="field-help">Pending and reviewed notes from every managed source. Choose one to open and edit below.</p></div><div class="all-notes-actions"><button id="refresh-review-queue" class="text-button" type="button">Refresh notes</button><a class="quiet-button" href="/admin/knowledge/review">Review one by one</a></div></div>
+      <div class="review-queues" role="group" aria-label="Filter all notes by review status">
+        <button id="all-pending-tab" class="review-queue-tab" type="button" aria-pressed="true">Pending <span id="all-pending-count">0</span></button>
+        <button id="all-reviewed-tab" class="review-queue-tab" type="button" aria-pressed="false">Reviewed <span id="all-reviewed-count">0</span></button>
+      </div>
+      <label class="sr-only" for="review-queue-search">Search all notes</label><input id="review-queue-search" class="review-queue-search" type="search" placeholder="Search notes, sources, or topics">
+      <p id="review-queue-status" class="field-help" role="status" aria-live="polite">Loading notes across the library…</p>
+      <div id="all-notes-list" class="all-notes-list"></div>
+    </section>
+    <div class="library-layout">
+      <aside class="source-library" aria-labelledby="library-title">
+        <div class="library-heading"><div><p class="section-kicker">SOURCE SHELF</p><h2 id="library-title">Your library</h2></div><span id="source-count" class="count-tag">0</span></div>
+        <p class="field-help">The worker discovers files in <code>data/sources</code>. Select a source to edit and review; pending notes need approval before use. Progress updates every five seconds.</p>
+        <p id="list-message" class="field-help" role="status"></p>
+        <div id="source-list" class="source-list"><p class="empty-copy">Loading your sources…</p></div>
+        <div class="worker-note"><strong>Background worker</strong><p id="worker-status">Checking worker…</p></div>
+      </aside>
+      <section class="review-workbench" aria-labelledby="review-title">
+        <div id="selection-empty" class="selection-empty"><span class="shelf-mark" aria-hidden="true">↗</span><p class="section-kicker">THE REVIEW BENCH</p><h2 id="review-title">A little care before serving.</h2><p>Select a source from your library. Only approved notes are available as assistant evidence.</p></div>
+        <div id="source-editor" hidden>
+          <div class="editor-heading"><div><p class="section-kicker">SELECTED SOURCE</p><h2 id="selected-title"></h2></div><button id="refresh-source" class="text-button" type="button">Reload source</button></div>
+          <p id="source-summary" class="field-help"></p>
+          <p id="source-update" class="notice notice--warning" hidden></p>
+          <div id="conflict" class="notice notice--warning" role="alert" hidden><p>This source changed since you opened it. Your unsaved edits are still here. Load the latest source before trying again.</p><div class="inline-actions"><button id="conflict-keep" class="quiet-button" type="button">Load latest, keep my edits</button><button id="conflict-discard" class="text-button" type="button">Load latest, discard my edits</button></div></div>
+          <form id="source-form"><fieldset data-auth disabled><div class="source-fields"><div class="field-block"><label for="edit-title">Source title</label><input id="edit-title" type="text" required maxlength="500"></div><div id="edit-url-field" class="field-block" hidden><label for="edit-url">YouTube URL</label><input id="edit-url" type="url"></div></div><div class="inline-actions"><button class="quiet-button" type="submit">Save source details</button><span id="source-dirty" class="dirty-note" hidden>Unsaved source changes</span></div></fieldset></form>
+          <form id="replace-form" hidden><fieldset data-auth disabled><label for="replacement-file">Replace source file</label><input id="replacement-file" type="file" required><p class="field-help">Changed notes need review again. Unchanged human labels are retained.</p><button class="text-button" type="submit">Upload replacement</button></fieldset></form>
+          <fieldset class="source-tools" data-auth disabled><legend class="sr-only">Source processing</legend><button id="retry-source" class="quiet-button" type="button">Retry unfinished work</button><button id="reprocess-source" class="text-button" type="button">Reprocess source</button><button id="toggle-source" class="text-button" type="button">Deactivate source</button></fieldset>
+          <div class="review-divider"><div><p class="section-kicker">HUMAN REVIEW</p><h2>Review the notes</h2></div><p>Labels and corrections are saved with this source.</p></div>
+          <p id="units-empty" class="empty-copy" hidden>No extracted notes yet. Check the source’s progress, then reload this source.</p>
+          <div id="unit-review" hidden>
+            <div class="review-queues" role="group" aria-label="Filter notes by review status">
+              <button id="pending-tab" class="review-queue-tab" type="button" aria-pressed="true">Pending <span id="pending-count">0</span></button>
+              <button id="reviewed-tab" class="review-queue-tab" type="button" aria-pressed="false">Reviewed <span id="reviewed-count">0</span></button>
+            </div>
+            <p class="field-help queue-help">Reviewed includes approved notes, including model-approved notes, and rejected notes.</p>
+            <div class="unit-navigation"><button id="previous-unit" class="quiet-button" type="button" aria-label="Previous note">←</button><div><label for="unit-select">Note in <span id="active-queue-name">pending review</span></label><select id="unit-select"></select></div><button id="next-unit" class="quiet-button" type="button" aria-label="Next note">→</button></div>
+            <p id="unit-meta" class="field-help"></p>
+            <details class="original-panel"><summary>Current source text</summary><pre id="original-content"></pre></details>
+            <details id="saved-review-panel" class="original-panel" hidden><summary>Latest saved review</summary><pre id="saved-review-content"></pre><p id="saved-review-meta" class="field-help"></p></details>
+            <div id="previous-review" class="notice notice--warning" hidden></div>
+            <details id="suggestion-panel" class="suggestion-panel" hidden><summary id="suggestion-summary">Processing result</summary><pre id="suggestion-content"></pre><p id="suggestion-reason" class="field-help"></p><button id="accept-suggestion" class="quiet-button" type="button">Use suggested text & topics</button><p id="suggestion-help" class="field-help"></p></details>
+            <form id="review-form"><fieldset data-auth disabled>
+              <div class="field-block"><label for="review-content">Reviewed content</label><textarea id="review-content" rows="12" required spellcheck="false" aria-describedby="content-help"></textarea><p id="content-help" class="field-help">Starts with your saved correction or the original text. Code and structured data require careful review.</p></div>
+              <div class="review-labels"><fieldset class="topic-options"><legend>Choose every topic that fits</legend><label><input id="topic-brewing" type="checkbox" value="brewing"><span><strong>Brewing</strong><small>Recipes, methods, and preparation</small></span></label><label><input id="topic-tweaking" type="checkbox" value="tweaking"><span><strong>Tweaking</strong><small>Diagnosis and parameter adjustments</small></span></label></fieldset><div class="field-block"><label for="review-status">Review status</label><select id="review-status"><option value="pending">Pending review</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div></div>
+              <div class="field-block"><label for="review-note">Reviewer note <span class="label-unit">(optional)</span></label><textarea id="review-note" rows="2"></textarea></div>
+              <div class="form-actions"><p id="review-dirty">Only approved notes are used in answers.</p><div class="review-actions"><button class="quiet-button" type="submit">Save review</button><button id="approve-review" class="primary-button" type="submit">Approve &amp; save <span aria-hidden="true">✓</span></button></div></div>
+            </fieldset></form>
+          </div>
+        </div>
+      </section>
+    </div>
+    <details class="pipeline-settings"><summary>Processing models & library rebuild</summary><div class="pipeline-grid">
+      <form id="config-form"><fieldset id="config-fields" data-auth disabled>
+        <p class="section-kicker">PROCESSING PREFERENCES</p>
+        <div class="processing-model-heading"><h2>Choose your models</h2><button id="refresh-processing-models" class="text-button" type="button">Refresh model list</button></div>
+        <div class="field-block"><label for="processing-provider">Processing provider</label><select id="processing-provider"><option value="openrouter">OpenRouter</option><option value="openai_compatible">OpenAI-compatible API</option></select></div>
+        <div id="custom-provider-fields" hidden>
+          <div class="field-block"><label for="processing-base-url">API base URL</label><input id="processing-base-url" type="url" placeholder="http://10.0.0.10:8000/v1" autocomplete="off"><p class="field-help">Include the API prefix, usually /v1. Save before refreshing models or testing the connection.</p></div>
+          <div class="field-block"><label for="processing-api-key">API key (optional)</label><input id="processing-api-key" type="password" autocomplete="new-password"><p id="processing-key-status" class="field-help"></p><label class="check-label"><input id="processing-clear-key" type="checkbox"> Remove saved API key</label></div>
+          <div class="field-block"><label for="processing-response-format">Structured response support</label><select id="processing-response-format"><option value="json_schema">JSON schema</option><option value="json_object">JSON object</option><option value="text">Plain text with JSON instructions</option></select></div>
+          <div class="field-block"><label for="processing-max-tokens">Maximum output tokens</label><input id="processing-max-tokens" type="number" min="1" max="131072" value="8000"></div>
+          <label class="check-label"><input id="processing-vpn-enabled" type="checkbox"> Connect to this API through OpenVPN</label>
+        </div>
+        <p id="processing-model-status" class="field-help" role="status" aria-live="polite">Loading available processing models…</p>
+        <p class="field-help">Prices are in USD per million tokens; actual charges may vary.</p>
+        <div class="field-block"><label for="text-model">Text processing model</label><select id="text-model" aria-describedby="text-model-help processing-model-status"><option value="">Local cleaning & manual review</option></select><p id="text-model-help" class="field-help">A selected model classifies brewing and tweaking notes. It automatically approves only notes whose topic and coffee knowledge it confirms; uncertain notes wait for admin review. With no model, every note waits for review.</p><p id="text-model-availability" class="field-help is-error" hidden></p></div>
+        <div class="field-block"><label for="video-model">Video fallback model</label><select id="video-model" aria-describedby="video-model-help processing-model-status"><option value="">Disabled — transcripts & subtitles only</option></select><p id="video-model-help" class="field-help">Used when transcripts and subtitles are unavailable. Choices support video input and text output. Provider usage may apply.</p><p id="video-model-availability" class="field-help is-error" hidden></p></div>
+        <div id="manual-model-fields" hidden><div class="field-block"><label for="manual-text-model">Manual text model ID (optional)</label><input id="manual-text-model" type="text" autocomplete="off"><p class="field-help">Overrides the dropdown when filled. Use this if your server does not list models.</p></div><div class="field-block"><label for="manual-video-model">Manual video model ID (optional)</label><input id="manual-video-model" type="text" autocomplete="off"><p class="field-help">Use only if your server supports video_url input. Prices may be unavailable for private models.</p></div></div>
+        <button id="test-processing-connection" class="text-button" type="button">Test saved API connection</button><p id="processing-connection-status" class="field-help" role="status"></p>
+        <div class="field-block"><label for="languages">Transcript languages, in preference order</label><input id="languages" type="text" placeholder="zh-Hant, zh-Hans, zh, en" required><p class="field-help">Comma-separated language codes.</p></div><p class="field-help processing-save-help">Saving changed preferences queues existing sources with the updated processing settings. Provider usage may apply.</p><button class="quiet-button" type="submit">Save processing preferences</button>
+      </fieldset></form>
+      <section aria-labelledby="rebuild-title"><p class="section-kicker">SEARCH INDEX</p><h2 id="rebuild-title">Rebuild the library</h2><p>Build a replacement search index from all enabled sources and existing seed documents.</p><fieldset data-auth disabled><button id="rebuild-reuse" class="quiet-button" type="button">Rebuild using saved processing</button><p class="field-help">Reuse extracted notes and saved labels.</p><button id="rebuild-reprocess" class="text-button" type="button">Reprocess all sources & rebuild</button><p class="field-help">Run processing again before rebuilding. This can use paid providers. Human labels stay with their matching notes.</p></fieldset><p id="rebuild-status" class="notice" role="status">Checking rebuild status…</p><div class="migration-note"><strong>Taking your knowledge elsewhere?</strong><p>Copy <code>data/sources</code>, including managed source bundles. Human labels and corrections live with the sources. A fresh state directory can rebuild the index without losing those decisions.</p></div></section>
+    </div></details>
+    <details class="pipeline-settings"><summary>Private network · OpenVPN</summary><div class="pipeline-grid">
+      <form id="vpn-profile-form"><fieldset data-auth disabled><p class="section-kicker">VPN CONNECTION</p><h2>Connect your private AI server</h2><div class="field-block"><label for="vpn-profile">OpenVPN profile</label><input id="vpn-profile" type="file" accept=".ovpn,.conf" required><p class="field-help">Upload a profile with embedded certificates and keys. Profiles that run scripts or reference external files are not supported.</p></div><div class="field-block"><label for="vpn-username">VPN username (optional)</label><input id="vpn-username" type="text" autocomplete="off"></div><div class="field-block"><label for="vpn-password">VPN password (optional)</label><input id="vpn-password" type="password" autocomplete="new-password"><p class="field-help">Leave credentials blank to retain existing credentials. Uploaded secrets are never displayed.</p></div><button class="quiet-button" type="submit">Save VPN profile</button></fieldset></form>
+      <section aria-labelledby="vpn-status-title"><h2 id="vpn-status-title">Connection status</h2><p id="vpn-status" class="notice" role="status" aria-live="polite">Checking VPN…</p><fieldset data-auth disabled><div class="inline-actions"><button id="vpn-connect" class="quiet-button" type="button">Connect VPN</button><button id="vpn-disconnect" class="text-button" type="button">Disconnect VPN</button><button id="vpn-refresh" class="text-button" type="button">Refresh status</button></div></fieldset><p>Enable “Connect to this API through OpenVPN” in processing preferences to use this connection. Failed network requests retry automatically.</p><p class="field-help">The server must have the optional VPN gateway running. Setup instructions are in the backend README.</p></section>
+    </div></details>
+    <footer class="admin-footer"><span>BEANFF BUDDY</span><span>Good answers begin with thoughtful notes.</span></footer>
+  </main>
+  <noscript>Enable JavaScript to manage sources and review knowledge.</noscript>
+</body>
+</html>

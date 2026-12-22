@@ -1,0 +1,9 @@
+.venv/
+.env
+.git/
+__pycache__/
+*.py[cod]
+.meilisearch-data/
+data/state/
+data/tmp/
+docs/

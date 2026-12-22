@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Review knowledge | BeanFF</title>
+  <link rel="stylesheet" href="/ui-assets/admin.css">
+  <link rel="stylesheet" href="/ui-assets/knowledge.css">
+  <link rel="stylesheet" href="/ui-assets/knowledge-review.css">
+  <script src="/ui-assets/knowledge-review.js" defer></script>
+</head>
+<body class="admin-page knowledge-page knowledge-review-page">
+  <a class="skip-link" href="#main-content">Skip to review</a>
+  <header class="admin-header">
+    <a class="admin-brand" href="/admin" aria-label="BeanFF administration"><span class="admin-bean" aria-hidden="true"></span><span>BEANFF <small>BREW BENCH</small></span></a>
+    <nav class="admin-nav" aria-label="Administration">
+      <a href="/admin">Settings</a><a href="/admin/knowledge">Knowledge</a><a href="/admin/knowledge/review" aria-current="page">Review queue</a><a href="/admin/chat">Try the chat ↗</a>
+      <button id="logout" class="quiet-button" type="button" disabled>Sign out</button>
+    </nav>
+  </header>
+  <main id="main-content" class="admin-main">
+    <div class="page-intro"><p class="admin-eyebrow">BEANFF BUDDY / REVIEW QUEUE</p><h1>One useful <em>note</em> at a time.</h1><p>Review pending notes from every managed source. Choose the topic that fits to approve the note and move forward.</p></div>
+    <p id="review-status" class="notice" role="status" aria-live="polite">Checking your admin session…</p>
+    <button id="retry-load" class="text-button" type="button" hidden>Try loading again</button>
+    <section id="review-session" class="review-session" aria-label="Review pending notes" hidden>
+      <aside class="review-session-rail">
+        <p class="section-kicker">YOUR SESSION</p>
+        <h2 id="review-position">Loading queue…</h2>
+        <p id="review-progress" class="field-help"></p>
+        <button id="refresh-queue" class="text-button" type="button">Refresh pending queue</button>
+        <div class="review-navigation">
+          <button id="previous-note" class="quiet-button" type="button">← Back</button>
+          <button id="next-note" class="quiet-button" type="button">Next →</button>
+        </div>
+        <p class="field-help">Back and Next keep your place in this session. Only an approval saves a review.</p>
+      </aside>
+      <article id="review-card" class="review-note-panel" hidden>
+        <header class="review-note-heading">
+          <p id="review-source" class="section-kicker"></p>
+          <h2 id="review-key"></h2>
+          <p id="review-meta" class="field-help"></p>
+        </header>
+        <div id="missing-note" class="notice notice--warning" role="status" hidden>This note no longer exists in its source. No other note has been substituted. Use Back or Next to continue.</div>
+        <div id="note-content-panel" class="review-note-content">
+          <p class="section-kicker">CURRENT SOURCE CONTENT</p>
+          <pre id="review-content"></pre>
+        </div>
+        <details id="suggestion-panel" class="suggestion-panel" hidden>
+          <summary>Processing suggestion</summary>
+          <pre id="suggestion-content"></pre>
+          <p id="suggestion-meta" class="field-help"></p>
+        </details>
+        <div id="conflict-panel" class="notice notice--warning" role="alert" hidden>
+          <p id="conflict-message">This source changed while you were reviewing it. Reload the note before approving.</p>
+          <button id="reload-current" class="quiet-button" type="button">Reload current note</button>
+        </div>
+        <button id="retry-note" class="text-button" type="button" hidden>Retry loading this note</button>
+        <div id="topic-actions" class="topic-actions" role="group" aria-label="Approve with selected topics">
+          <p class="section-kicker">APPROVE WITH TOPIC</p>
+          <div class="topic-action-grid">
+            <button class="topic-action" data-topics="brewing" type="button" aria-keyshortcuts="B"><strong>Brewing</strong><span>Recipe, method, or preparation</span><em>Approve &amp; next</em></button>
+            <button class="topic-action" data-topics="tweaking" type="button" aria-keyshortcuts="T"><strong>Tweaking</strong><span>Diagnosis or parameter adjustment</span><em>Approve &amp; next</em></button>
+            <button class="topic-action" data-topics="brewing,tweaking" type="button" aria-keyshortcuts="A"><strong>Both topics</strong><span>Useful for brewing and adjustments</span><em>Approve &amp; next</em></button>
+          </div>
+        </div>
+        <div id="remove-actions" class="remove-actions" role="group" aria-label="Remove notes from the knowledge library">
+          <div>
+            <strong>Remove from library</strong>
+            <p class="field-help">Removed notes are marked rejected and kept in Reviewed so you can restore them later.</p>
+          </div>
+          <button id="remove-note" class="quiet-button danger-button" type="button" aria-keyshortcuts="R">Remove this note</button>
+          <button id="remove-source-notes" class="text-button danger-text-button" type="button">Remove all notes in this source</button>
+          <p class="keyboard-shortcuts field-help"><kbd>R</kbd> remove without prompt · <kbd>B</kbd> Brewing · <kbd>T</kbd> Tweaking · <kbd>A</kbd> Both topics</p>
+        </div>
+      </article>
+      <div id="queue-empty" class="queue-empty" hidden>
+        <p class="section-kicker">QUEUE COMPLETE</p>
+        <h2 id="queue-empty-title">No pending notes.</h2>
+        <p id="queue-empty-copy">You are at the end of this review list. You can go back or refresh for new pending notes.</p>
+        <button id="refresh-queue-empty" class="quiet-button" type="button">Refresh pending queue</button>
+      </div>
+    </section>
+  </main>
+  <footer class="admin-footer">BeanFF Buddy <span>·</span> Review one note at a time.</footer>
+</body>
+</html>

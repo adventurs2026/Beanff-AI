@@ -1,0 +1,1 @@
+{"content":"自动校验规则：粉水比与粉量/水量的一致性、水温合理区间、各方式的比例合理区间、粉量合理性、闷蒸水粉比、总时长合理性、来源链接完整性、压力字段与方式的匹配性。","topics":[],"status":"pending","reason":"Model response validation failed (response: json_invalid). Original content retained for manual review; use Reprocess source to try the model again."}

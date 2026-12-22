@@ -1,0 +1,1 @@
+{"content":"- 每个数值字段配一个 `_原文` 字段，来源给区间或含歧义单位时不丢信息\n- `_min`/`_max` 列让区间数据不必强行塌缩成单值\n- `可信度` 与 `核心字段完整度` 两列让你在训练时能按质量分层采样\n- `人工修正` 标记让定点修正可追溯","topics":[],"status":"pending","reason":"Model response validation failed (response: json_invalid). Original content retained for manual review; use Reprocess source to try the model again."}

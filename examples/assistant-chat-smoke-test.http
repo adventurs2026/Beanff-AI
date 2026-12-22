@@ -1,0 +1,28 @@
+### Agent chat smoke test
+# Prerequisites: import the knowledge base and configure OPENROUTER_API_KEY in .env.
+# Fill in @model with your explicitly selected OpenRouter catalog ID before sending.
+# In VS Code, send this request with the REST Client extension.
+# Set BEANFF_ADMIN_SESSION and BEANFF_ADMIN_CSRF in the client's private environment
+# from an authenticated admin session; do not save live session values in this file.
+# For local development ADMIN_PUBLIC_URL must equal http://localhost:8080.
+@model =
+
+POST http://localhost:8080/api/v1/assistant/chat
+Content-Type: application/json
+X-Request-ID: assistant-chat-smoke-test
+Origin: http://localhost:8080
+Cookie: beanff_admin_session={{$processEnv BEANFF_ADMIN_SESSION}}
+X-CSRF-Token: {{$processEnv BEANFF_ADMIN_CSRF}}
+
+{
+  "model": "{{model}}",
+  "question": "My V60 tastes thin and sour. What should I adjust first?",
+  "locale": "en",
+  "brew_context": {
+    "method": "V60 pour-over",
+    "brewer_device": "Hario V60",
+    "dose_g": 15,
+    "water_g": 250,
+    "current_result": "thin and sour"
+  }
+}

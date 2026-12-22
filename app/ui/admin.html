@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f1e7">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Settings | BeanFF</title>
+    <link rel="stylesheet" href="/ui-assets/admin.css">
+    <script src="/ui-assets/admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <a class="skip-link" href="#main-content">Skip to settings</a>
+    <header class="admin-header">
+      <a class="admin-brand" href="/admin" aria-label="BeanFF administration"><span class="admin-bean" aria-hidden="true"></span><span>BEANFF <small>BREW BENCH</small></span></a>
+      <nav class="admin-nav" aria-label="Administration">
+        <a href="/admin" aria-current="page">Settings</a>
+        <a href="/admin/knowledge">Knowledge</a>
+        <a href="/admin/chat">Try the chat <span aria-hidden="true">↗</span></a>
+        <button id="logout" class="quiet-button" type="button" disabled>Sign out</button>
+      </nav>
+    </header>
+    <main id="main-content" class="admin-main">
+      <div class="page-intro">
+        <p class="admin-eyebrow">BEANFF BUDDY / ADMINISTRATION</p>
+        <h1>Tune the next <em>answer.</em></h1>
+        <p>Choose how Buddy finds useful coffee knowledge and shapes a reply.</p>
+      </div>
+      <div id="page-message" class="notice" role="status" aria-live="polite">Checking your admin session…</div>
+      <button id="retry-settings" class="text-button" type="button" hidden>Try loading settings again</button>
+      <div class="settings-layout">
+        <form id="settings-form" class="settings-form" aria-label="Assistant settings">
+          <fieldset id="settings-fields" class="settings-fields" disabled>
+            <section class="settings-section" aria-labelledby="knowledge-title">
+              <div class="section-heading"><p class="section-kicker">KNOWLEDGE</p><h2 id="knowledge-title">Find the right notes</h2><p>Embeddings connect a question with related content, even when the words differ.</p></div>
+              <fieldset class="mode-options">
+                <legend>Search method</legend>
+                <label class="mode-option"><input type="radio" name="embedding_mode" value="existing" checked><span><strong>Keep server embedding</strong><small>Use the embedding already configured on the server.</small></span></label>
+                <label class="mode-option"><input type="radio" name="embedding_mode" value="keyword"><span><strong>Keyword search only</strong><small>Match words directly, with no embedding provider usage.</small></span></label>
+                <label class="mode-option"><input type="radio" name="embedding_mode" value="openrouter"><span><strong>OpenRouter embedding</strong><small>Choose a model for meaning-based search.</small></span></label>
+              </fieldset>
+              <div id="embedding-model-field" class="model-field" hidden>
+                <div class="field-heading"><label for="embedding-model">Embedding model</label><button id="refresh-models" class="text-button" type="button">Refresh list</button></div>
+                <select id="embedding-model" name="embedding_model" aria-describedby="model-status model-price-note"><option value="">Choose an embedding model…</option></select>
+                <p id="model-status" class="field-help" role="status" aria-live="polite">Loading available embedding models…</p>
+                <p id="model-price-note" class="field-help">Listed prices are USD per million tokens. Provider charges may vary.</p>
+                <p id="key-required" class="notice notice--warning" hidden>Set <code>OPENROUTER_API_KEY</code> on the server before applying an OpenRouter model.</p>
+              </div>
+              <div class="field-block ratio-field">
+                <div><label for="semantic-ratio">Meaning-based search weight</label><p id="ratio-help" class="field-help">0 uses keywords; 1 uses meaning. Values between them blend both.</p></div>
+                <input id="semantic-ratio" name="search_semantic_ratio" type="number" min="0" max="1" step="any" required aria-describedby="ratio-help">
+              </div>
+              <p id="keyword-note" class="field-help" hidden>Keyword-only search does not use this weight. Your preference is kept for embedding search.</p>
+              <div class="rebuild-note"><span aria-hidden="true">↻</span><p>Changing the embedding model rebuilds the knowledge embeddings and may incur provider usage. The active embedding stays visible here while the update runs.</p></div>
+            </section>
+            <section class="settings-section" aria-labelledby="answer-title">
+              <div class="section-heading"><p class="section-kicker">ANSWERS</p><h2 id="answer-title">Set the serving style</h2><p>These settings apply to new assistant requests.</p></div>
+              <div class="number-fields">
+                <div class="field-block"><label for="top-k">Sources per answer</label><input id="top-k" name="assistant_top_k" type="number" min="1" max="20" step="1" required aria-describedby="top-k-help"><p id="top-k-help" class="field-help">Retrieve 1–20 relevant knowledge items.</p></div>
+                <div class="field-block"><label for="temperature">Response variation</label><input id="temperature" name="chat_temperature" type="number" min="0" max="2" step="any" required aria-describedby="temperature-help"><p id="temperature-help" class="field-help">0 is more consistent; 2 is more varied.</p></div>
+                <div class="field-block"><label for="timeout">Response time limit <span class="label-unit">(seconds)</span></label><input id="timeout" name="chat_timeout_seconds" type="number" min="10" max="180" step="1" required aria-describedby="timeout-help"><p id="timeout-help" class="field-help">Allow 10–180 seconds for a reply.</p></div>
+              </div>
+            </section>
+          </fieldset>
+          <div class="form-actions"><p id="save-note">Settings are stored on this server.</p><button id="apply-settings" class="primary-button" type="submit" disabled>Apply settings <span aria-hidden="true">↗</span></button></div>
+        </form>
+        <aside class="live-panel" aria-labelledby="live-title">
+          <div class="live-panel__heading"><p class="section-kicker">CURRENTLY SERVING</p><span class="live-indicator" aria-hidden="true"></span></div>
+          <h2 id="live-title">The active recipe</h2>
+          <p class="live-description">The embedding your knowledge search uses right now.</p>
+          <dl class="active-details"><div><dt>Search method</dt><dd id="active-mode">Loading…</dd></div><div><dt>Model</dt><dd id="active-model">—</dd></div><div><dt>Dimensions</dt><dd id="active-dimensions">—</dd></div></dl>
+          <div class="provider-status"><span id="provider-dot" class="provider-dot" aria-hidden="true"></span><div><strong>OpenRouter key</strong><p id="provider-status">Checking server configuration…</p></div></div>
+          <div id="update-panel" class="update-panel" role="status" aria-live="polite"><span id="update-label" class="update-label">Checking status</span><p id="update-message">Loading the current settings…</p><p id="update-task" class="task-reference" hidden></p><button id="retry-status" class="text-button" type="button" hidden>Check update status</button></div>
+          <p class="live-footnote">Provider credentials stay on the server.</p>
+        </aside>
+      </div>
+      <footer class="admin-footer"><span>BEANFF BUDDY</span><span>One thoughtful adjustment at a time.</span></footer>
+    </main>
+    <noscript>Enable JavaScript to sign in and manage BeanFF settings.</noscript>
+  </body>
+</html>

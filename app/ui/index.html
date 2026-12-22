@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f1e7">
+    <meta name="description" content="Beanff Buddy offers friendly, practical coffee brewing help from BeanFF.">
+    <title>Beanff Buddy | BeanFF</title>
+    <link rel="stylesheet" href="/ui-assets/chat.css">
+    <link rel="stylesheet" href="/ui-assets/admin.css">
+    <script src="/ui-assets/chat.js" defer></script>
+  </head>
+  <body class="demo-page">
+    <div class="app-frame">
+      <header class="topbar">
+        <a class="brand-lockup" href="/admin" aria-label="BeanFF administration">
+          <span class="bean-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-name">BEANFF <span>BUDDY</span></span>
+        </a>
+        <div class="topbar__actions">
+          <div class="topbar__status"><span class="status-dot" aria-hidden="true"></span> Admin chat preview</div>
+          <span class="topbar__divider" aria-hidden="true"></span>
+          <button class="new-chat-button" id="new-chat" type="button" disabled>
+            <span aria-hidden="true">＋</span> New chat
+          </button>
+          <nav class="demo-admin-nav" aria-label="Administration"><a href="/admin">Settings</a><a href="/admin/knowledge">Knowledge</a><button id="logout" type="button" disabled>Sign out</button></nav>
+        </div>
+      </header>
+
+      <main class="chat-main">
+        <section class="chat-stage" aria-label="Coffee brewing conversation">
+          <div class="welcome-panel" id="welcome-panel">
+            <div class="welcome-grid">
+              <div class="welcome-copy">
+                <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> FIELD NOTE 01 <span class="eyebrow-separator">/</span> YOUR BREWING GUIDE</p>
+                <h1>A better cup,<br><em>by your own palate.</em></h1>
+                <p class="welcome-description">Tell me what’s in your brewer, what you taste, or what you’re curious about. We’ll find the next small change worth making.</p>
+                <p class="handwritten-note"><span aria-hidden="true">↳</span> Start with what you notice.</p>
+              </div>
+
+              <figure class="bloom-art">
+                <figcaption class="bloom-art__caption"><span>POUR STUDY</span><span>NO. 001</span></figcaption>
+                <svg class="bloom-art__drawing" viewBox="0 0 390 300" role="img" aria-labelledby="bloom-title bloom-description">
+                  <title id="bloom-title">Coffee bloom study</title>
+                  <desc id="bloom-description">A top-down line drawing of coffee grounds with water ripples spreading outward.</desc>
+                  <defs>
+                    <pattern id="paper-dots" width="9" height="9" patternUnits="userSpaceOnUse">
+                      <circle cx="1" cy="1" r=".7" fill="#9c8067" opacity=".22" />
+                    </pattern>
+                  </defs>
+                  <path class="art-guide" d="M35 151h320M195 15v268" />
+                  <circle class="art-halo" cx="195" cy="151" r="114" />
+                  <circle class="art-bed" cx="195" cy="151" r="88" />
+                  <circle class="art-bed-dots" cx="195" cy="151" r="80" />
+                  <circle class="art-ripple art-ripple--outer" cx="195" cy="151" r="67" />
+                  <circle class="art-ripple art-ripple--middle" cx="195" cy="151" r="47" />
+                  <circle class="art-ripple art-ripple--inner" cx="195" cy="151" r="27" />
+                  <path class="art-swirl" d="M161 157c-4-12 5-26 19-28 15-2 28 9 27 23-1 11-11 19-22 18-9-1-15-8-14-16 1-6 6-10 12-9" />
+                  <path class="art-pour" d="M195 21c-8 10-11 15-11 21a11 11 0 0 0 22 0c0-6-4-12-11-21Z" />
+                  <path class="art-pour-line" d="M195 43v31" />
+                  <path class="art-tick" d="M91 83l17 17M282 83l-17 17M91 219l17-17M282 219l-17-17" />
+                  <text class="art-label" x="23" y="267">BLOOM / 30 SEC</text>
+                  <text class="art-label art-label--right" x="367" y="267">01 — 04</text>
+                  <path class="art-underline" d="M23 276h104M287 276h80" />
+                </svg>
+                <div class="bloom-art__footer"><span>WATER MEETS THE BED</span><span>OBSERVE THE SWELL</span></div>
+              </figure>
+            </div>
+
+            <div class="suggestion-section">
+              <div class="suggestion-heading">
+                <div><span class="section-index">A</span><span>Choose a tasting note</span></div>
+                <span class="suggestion-heading__note">Four ways into a better brew</span>
+              </div>
+              <div class="suggestion-grid" id="suggestion-grid" aria-label="Suggested questions"></div>
+            </div>
+          </div>
+
+          <div class="conversation" id="conversation" role="log" aria-live="polite" aria-relevant="additions text" hidden></div>
+        </section>
+
+        <footer class="composer-wrap">
+          <div class="model-picker">
+            <label for="chat-model">OpenRouter model</label>
+            <div class="model-picker__controls">
+              <select id="chat-model" name="model" form="chat-form" aria-describedby="model-status" required disabled>
+                <option value="">Loading models…</option>
+              </select>
+              <button id="refresh-models" type="button" disabled>Refresh list</button>
+            </div>
+            <p id="model-status" role="status" aria-live="polite">Loading available chat models…</p>
+          </div>
+          <div class="request-status" id="request-status" role="status" aria-live="polite"></div>
+          <form class="composer" id="chat-form">
+            <label class="sr-only" for="question-input">Ask about coffee brewing</label>
+            <textarea id="question-input" name="question" rows="1" maxlength="4000" placeholder="Ask about your brew…" autocomplete="off" required disabled></textarea>
+            <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M12.5 5.5 19 12l-6.5 6.5" /></svg>
+            </button>
+          </form>
+          <p class="composer-note"><span class="keyboard-hint">Enter <span>↵</span> to send <b>·</b> Shift + Enter for a new line</span><span class="privacy-note">Chats aren’t saved</span></p>
+        </footer>
+      </main>
+    </div>
+    <noscript>This coffee brewing chat needs JavaScript enabled in your browser.</noscript>
+  </body>
+</html>

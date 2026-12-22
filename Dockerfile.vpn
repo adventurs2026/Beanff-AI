@@ -1,0 +1,12 @@
+FROM python:3.12-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends openvpn iproute2 \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /srv/beanff
+COPY app/__init__.py ./app/__init__.py
+COPY app/state_files.py ./app/state_files.py
+COPY app/vpn_gateway ./app/vpn_gateway
+ENV PYTHONPATH=/srv/beanff
+RUN printf '#!/usr/local/bin/python\nimport sys\nsys.path.insert(0, "/srv/beanff")\nfrom app.vpn_gateway.tunnel import main\nmain()\n' > /usr/local/bin/beanff-vpn-hook \
+    && chmod 755 /usr/local/bin/beanff-vpn-hook
+CMD ["python", "-m", "app.vpn_gateway.supervisor"]

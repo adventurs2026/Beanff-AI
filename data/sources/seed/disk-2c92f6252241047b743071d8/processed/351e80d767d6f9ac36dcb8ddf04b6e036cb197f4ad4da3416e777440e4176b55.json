@@ -1,0 +1,1 @@
+{"content":"构建过程中修掉的两个真实解析错误：\n- 数字正则的 `-?` 把 `7-8`（区间）读成 `7` 和 `-8`，产生负数粉量。已改为不允许负号。\n- `93.0 +/- 3 (200F +/- 5F)` 中的华氏度污染了摄氏区间。已加括号内异单位剥离与 ± 容差解析。","topics":[],"status":"pending","reason":"Model response validation failed (response: model_type). Original content retained for manual review; use Reprocess source to try the model again."}
